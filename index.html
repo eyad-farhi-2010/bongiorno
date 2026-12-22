@@ -186,6 +186,13 @@
 <script>
 (function(){
   "use strict";
+  if (typeof SITE === "undefined") {
+    document.body.insertAdjacentHTML("afterbegin",
+      '<div style="margin:70px 16px;padding:16px;border:1px solid #d6a46c;border-radius:14px;background:#211b17;color:#f3ece4;font-family:Tahoma,sans-serif;line-height:1.9">' +
+      'في خطأ في ملف <b>data.js</b> فالصفحة مش قادرة تقراه.<br>غالبًا فاصلة ( , ) أو علامة تنصيص ( " ) اتشالت بالغلط. راجع آخر حاجة عدّلتها واحفظ تاني.' +
+      '</div>');
+    return;
+  }
   var S = SITE;
   var WA = function(t){ return "https://wa.me/?text=" + encodeURIComponent(t); };
   var $ = function(id){ return document.getElementById(id); };
@@ -206,7 +213,6 @@
   txt("footName", S.brand.name);
   var brandLink = $("brandLink");
   if (brandLink) brandLink.setAttribute("aria-label", S.brand.name);
-  document.title = S.brand.name + " | " + S.hero.eyebrow.replace(/[^•]*•\s*/, "");
 
   /* الهيرو */
   txt("heroEyebrow", S.hero.eyebrow);
